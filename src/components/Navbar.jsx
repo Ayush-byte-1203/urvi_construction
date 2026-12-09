@@ -6,6 +6,7 @@ import Logo from './Logo';
 import MobileMenu from './MobileMenu';
 import CitySelector from './CitySelector';
 import { useGlobalData } from '../context/GlobalDataContext';
+import { getContactPhone, getTelHref } from '../utils/phone';
 import styles from './Navbar.module.css';
 
 const Navbar = ({ theme = 'dark' }) => {
@@ -13,6 +14,8 @@ const Navbar = ({ theme = 'dark' }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const { services, siteSettings } = useGlobalData();
+  const contactPhone = getContactPhone(siteSettings?.contact_phone);
+  const phoneHref = getTelHref(contactPhone);
   
   const location = useLocation();
 
@@ -109,10 +112,12 @@ const Navbar = ({ theme = 'dark' }) => {
               <CitySelector />
             </div>
 
-            <a href={`tel:${siteSettings?.contact_phone ? siteSettings.contact_phone.replace(/\D/g, '') : '919876543210'}`} className={styles.phoneCta}>
-              <Phone size={16} />
-              <span className={styles.desktopOnly}>{siteSettings?.contact_phone || '+91 98765 43210'}</span>
-            </a>
+            {contactPhone && phoneHref && (
+              <a href={phoneHref} className={styles.phoneCta}>
+                <Phone size={16} />
+                <span className={styles.desktopOnly}>{contactPhone}</span>
+              </a>
+            )}
 
             {/* Hamburger Toggle */}
             <button 

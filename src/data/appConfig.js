@@ -1,8 +1,8 @@
 export const appConfig = {
   company: {
     name: "Paramarsh Construction",
-    phone: "+91 8320978291",
-    phoneFormatted: "tel:+918320978291",
+    phone: "",
+    phoneFormatted: "",
     email: "ayushpancholi3@gmail.com",
     emailLink: "mailto:ayushpancholi3@gmail.com",
     address: "Vadodara, Gujarat, India",

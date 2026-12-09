@@ -10,6 +10,9 @@ from .models import (
 )
 
 class SiteSettingsSerializer(serializers.ModelSerializer):
+    def validate_contact_phone(self, value):
+        return value.strip() if isinstance(value, str) else value
+
     class Meta:
         model = SiteSettings
         fields = '__all__'

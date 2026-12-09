@@ -6,12 +6,15 @@ import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { useGlobalData } from '../context/GlobalDataContext';
 import { usePageData } from '../hooks/usePageData';
+import { getContactPhone, getTelHref } from '../utils/phone';
 import styles from './Contact.module.css';
 
 const Contact = () => {
   const { setHeaderTheme } = useContext(HeaderThemeContext);
   const { pageData } = usePageData('contact');
   const { siteSettings } = useGlobalData();
+  const contactPhone = getContactPhone(siteSettings?.contact_phone);
+  const phoneHref = getTelHref(contactPhone);
   const heroBg = pageData?.hero_image || "https://images.unsplash.com/photo-1590495914106-4d048d6db95a?auto=format&fit=crop&w=1920&q=80";
   
   const [formData, setFormData] = useState({
@@ -87,13 +90,15 @@ const Contact = () => {
                   </div>
                 </li>
                 
-                <li className={styles.contactItem}>
-                  <div className={styles.iconWrapper}><Phone size={20} /></div>
-                  <div>
-                    <strong>Phone</strong>
-                    <p><a href={`tel:${siteSettings?.contact_phone ? siteSettings.contact_phone.replace(/\D/g, '') : '+919876543210'}`}>{siteSettings?.contact_phone || '+91 98765 43210'}</a></p>
-                  </div>
-                </li>
+                {contactPhone && phoneHref && (
+                  <li className={styles.contactItem}>
+                    <div className={styles.iconWrapper}><Phone size={20} /></div>
+                    <div>
+                      <strong>Phone</strong>
+                      <p><a href={phoneHref}>{contactPhone}</a></p>
+                    </div>
+                  </li>
+                )}
                 
                 <li className={styles.contactItem}>
                   <div className={styles.iconWrapper}><Mail size={20} /></div>

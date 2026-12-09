@@ -1,16 +1,16 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
 import { useGlobalData } from '../context/GlobalDataContext';
+import { getTelHref } from '../utils/phone';
 import styles from './FloatingContactButtons.module.css';
 
 const FloatingContactButtons = () => {
   const { siteSettings } = useGlobalData();
+  const phoneUrl = getTelHref(siteSettings?.contact_phone);
 
-  const rawPhone = siteSettings?.contact_phone?.replace(/\D/g, '') || '919876543210';
-  const whatsappNumber = rawPhone;
-  const message = "Hi! I am looking for construction services.";
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-  const phoneUrl = `tel:+${rawPhone}`;
+  if (!phoneUrl) {
+    return null;
+  }
 
   return (
     <div className={styles.floatingContainer}>

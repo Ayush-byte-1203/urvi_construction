@@ -118,6 +118,18 @@ export const GlobalDataProvider = ({ children }) => {
     };
 
     loadGlobalData();
+
+    const handleAdminDataUpdated = async (event) => {
+      if (event?.detail?.endpoint === 'settings') {
+        const settingsRes = await fetchSiteSettings();
+        if (settingsRes && settingsRes.length > 0) {
+          setGlobalData(prev => ({ ...prev, siteSettings: settingsRes[0] }));
+        }
+      }
+    };
+
+    window.addEventListener('adminDataUpdated', handleAdminDataUpdated);
+    return () => window.removeEventListener('adminDataUpdated', handleAdminDataUpdated);
   }, []);
 
   return (

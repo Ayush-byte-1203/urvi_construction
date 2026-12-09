@@ -1,9 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
+import { useGlobalData } from '../context/GlobalDataContext';
+import { getTelHref } from '../utils/phone';
 import styles from './CTASection.module.css';
 
 const CTASection = ({ title, subtitle, btnText = "Get a Free Consultation", btnLink = "/contact", eyebrow }) => {
+  const { siteSettings } = useGlobalData();
+  const phoneHref = getTelHref(siteSettings?.contact_phone);
+
   return (
     <section className={styles.ctaSection}>
       <div className={styles.ctaContainer}>
@@ -18,9 +23,11 @@ const CTASection = ({ title, subtitle, btnText = "Get a Free Consultation", btnL
           <Link to={btnLink} className={styles.primaryButton}>
             {btnText} <ArrowRight size={16} />
           </Link>
-          <a href="tel:+91 9909579656" className={styles.secondaryButton}>
-            Call Us Now <Phone size={16} />
-          </a>
+          {phoneHref && (
+            <a href={phoneHref} className={styles.secondaryButton}>
+              Call Us Now <Phone size={16} />
+            </a>
+          )}
         </div>
       </div>
     </section>

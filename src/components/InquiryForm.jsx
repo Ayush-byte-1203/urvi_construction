@@ -5,6 +5,7 @@ import { isValidEmail } from '../utils/validators';
 import { appConfig } from '../data/appConfig';
 import emailjs from '@emailjs/browser';
 import { useGlobalData } from '../context/GlobalDataContext';
+import { getPhoneDigits } from '../utils/phone';
 import styles from './InquiryForm.module.css';
 
 const InquiryForm = () => {
@@ -107,24 +108,26 @@ Looking forward to hearing from you!`;
       console.error('FAILED to send email.', error);
     });
 
-    // Create a new window immediately to bypass browser popup blockers
-    const whatsappWindow = window.open('', '_blank');
+    const whatsappDigits = getPhoneDigits(siteSettings?.contact_phone);
+    // Create a new window immediately to bypass browser popup blockers when WhatsApp is configured
+    const whatsappWindow = whatsappDigits ? window.open('', '_blank') : null;
 
     // Simulate API registration delay
     setTimeout(() => {
       setStatus('success');
       
-      // WhatsApp Redirection
-      const whatsappNumber = appConfig.company.phoneFormatted;
-      const message = generateWhatsAppMessage();
-      const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
-      
-      // Set the URL of the previously opened window
-      if (whatsappWindow) {
-        whatsappWindow.location.href = whatsappUrl;
-      } else {
-        // Fallback if popup was still blocked
-        window.location.href = whatsappUrl;
+      if (whatsappDigits) {
+        // WhatsApp Redirection
+        const message = generateWhatsAppMessage();
+        const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
+        
+        // Set the URL of the previously opened window
+        if (whatsappWindow) {
+          whatsappWindow.location.href = whatsappUrl;
+        } else {
+          // Fallback if popup was still blocked
+          window.location.href = whatsappUrl;
+        }
       }
       
       setFormData({ name: '', email: '', phone: '', message: '' });

@@ -1,12 +1,16 @@
 import React from 'react';
 import { useGlobalData } from '../context/GlobalDataContext';
+import { getPhoneDigits } from '../utils/phone';
 import styles from './FloatingWhatsApp.module.css';
 
 const FloatingWhatsApp = () => {
   const { siteSettings } = useGlobalData();
-  
-  const rawPhone = '918320978291'; 
-  const whatsappNumber = rawPhone;
+  const whatsappNumber = getPhoneDigits(siteSettings?.contact_phone);
+
+  if (!whatsappNumber) {
+    return null;
+  }
+
   const message = "Hi! I am looking for construction services. Can we discuss my project?";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 

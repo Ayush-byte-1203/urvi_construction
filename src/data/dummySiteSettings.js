@@ -2,7 +2,7 @@ export const dummySiteSettings = {
   id: 1,
   site_name: "Paramarsh Construction",
   contact_email: "hello@paramarshconstruction.in",
-  contact_phone: "+91 98980 12345",
+  contact_phone: "",
   address: "Alkapuri, Vadodara, Gujarat 390007",
   facebook_url: "https://facebook.com/paramarsh",
   twitter_url: null,

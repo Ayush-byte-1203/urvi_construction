@@ -5,12 +5,15 @@ import { appConfig } from '../data/appConfig';
 import { navigationData } from '../data/navigationData';
 import Logo from './Logo';
 import { useGlobalData } from '../context/GlobalDataContext';
+import { getContactPhone, getTelHref } from '../utils/phone';
 import styles from './Footer.module.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const { footerLinks } = navigationData;
   const { siteSettings } = useGlobalData();
+  const contactPhone = getContactPhone(siteSettings?.contact_phone);
+  const phoneHref = getTelHref(contactPhone);
 
   return (
     <footer className={styles.footer} role="contentinfo">
@@ -59,10 +62,12 @@ const Footer = () => {
               <MapPin size={16} className={styles.contactIcon} />
               <span>{siteSettings?.address || appConfig.company.address}</span>
             </div>
-            <div className={styles.footerContactItem}>
-              <Phone size={16} className={styles.contactIcon} />
-              <a href={`tel:${siteSettings?.contact_phone ? siteSettings.contact_phone.replace(/\D/g, '') : appConfig.company.phoneFormatted.replace('tel:', '')}`}>{siteSettings?.contact_phone || appConfig.company.phone}</a>
-            </div>
+            {contactPhone && phoneHref && (
+              <div className={styles.footerContactItem}>
+                <Phone size={16} className={styles.contactIcon} />
+                <a href={phoneHref}>{contactPhone}</a>
+              </div>
+            )}
             <div className={styles.footerContactItem}>
               <Mail size={16} className={styles.contactIcon} />
               <a href={`mailto:${siteSettings?.contact_email || appConfig.company.email}`}>{siteSettings?.contact_email || appConfig.company.email}</a>
